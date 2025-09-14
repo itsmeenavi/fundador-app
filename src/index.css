@@ -1,0 +1,17 @@
+
+@import "tailwindcss";
+
+/* Custom beer company colors */
+:root {
+  --fundador-gold: #D4AF37;
+  --fundador-dark: #1A1A1A;
+  --fundador-brown: #8B4513;
+  --fundador-amber: #FF8C00;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #FEF3C7 0%, #FED7AA 100%);
+  min-height: 100vh;
+}
