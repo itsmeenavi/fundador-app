@@ -10,19 +10,14 @@ interface SidebarProps {
 const Sidebar = ({ currentPage, onNavigate, isOpen, onClose, onLogout }: SidebarProps) => {
 
   const navigationItems = [
-    { id: 'overview', label: 'Dashboard', icon: '📊' },
-    { id: 'brewing', label: 'Brewing Schedule', icon: '🍺' },
-    // { id: 'batches', label: 'Batch Tracking', icon: '📋' },
-    // { id: 'equipment', label: 'Equipment Status', icon: '⚙️' },
-    { id: 'stock', label: 'Inventory', icon: '📦' },
-    // { id: 'suppliers', label: 'Suppliers', icon: '🏢' },
-    // { id: 'materials', label: 'Raw Materials', icon: '🌾' },
-    { id: 'orders', label: 'Order Management', icon: '💰' },
-    // { id: 'customers', label: 'Customer Accounts', icon: '👥' },
-    // { id: 'wholesale', label: 'Wholesale', icon: '🏪' },
-    // { id: 'testing', label: 'Batch Testing', icon: '🔬' },
-    { id: 'standards', label: 'Quality Standards', icon: '⭐' },
-    // { id: 'compliance', label: 'Compliance', icon: '📋' }
+    { id: 'overview', label: 'EDI Portal', icon: '🏢' },
+    { id: 'hr', label: 'Human Resources', icon: '👥' },
+    { id: 'fleet', label: 'Fleet Management', icon: '🚗' },
+    { id: 'fleet-forms', label: 'Fleet Forms', icon: '📝', parent: 'fleet' },
+    { id: 'updated-registration', label: 'Updated Registration', icon: '📋', parent: 'fleet' },
+    { id: 'vehicle-repairs', label: 'Vehicle Repairs', icon: '🔧', parent: 'fleet' },
+    { id: 'vehicle-accident', label: 'Accident Claims', icon: '🚨', parent: 'fleet' },
+    { id: 'sales', label: 'Sales', icon: '💰' }
   ]
 
   return (
@@ -46,14 +41,14 @@ const Sidebar = ({ currentPage, onNavigate, isOpen, onClose, onLogout }: Sidebar
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center">
               <img 
-                src="/fundador.jpg" 
-                alt="Fundador Logo" 
+                src="/emperador.jpg" 
+                alt="Emperador Logo" 
                 className="w-full h-full object-cover"
               />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-amber-900">Fundador</h1>
-              <p className="text-xs text-amber-600">Brewing Co.</p>
+              <h1 className="text-lg font-bold text-amber-900">Emperador</h1>
+              <p className="text-xs text-amber-600">Distillers, Inc.</p>
             </div>
           </div>
           <button
@@ -66,23 +61,31 @@ const Sidebar = ({ currentPage, onNavigate, isOpen, onClose, onLogout }: Sidebar
 
         {/* Navigation */}
         <nav className="p-4 space-y-1">
-          {navigationItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => {
-                onNavigate(item.id)
-                onClose()
-              }}
-              className={`w-full flex items-center space-x-3 p-3 text-left rounded-lg transition-colors ${
-                currentPage === item.id
-                  ? 'bg-amber-100 text-amber-900 font-medium'
-                  : 'text-amber-700 hover:bg-amber-50'
-              }`}
-            >
-              <span className="text-lg">{item.icon}</span>
-              <span className="font-medium">{item.label}</span>
-            </button>
-          ))}
+          {navigationItems.map((item) => {
+            const isSubItem = item.parent
+            const isActive = currentPage === item.id
+            const isParentActive = item.parent && currentPage.startsWith(item.parent)
+            
+            return (
+              <button
+                key={item.id}
+                onClick={() => {
+                  onNavigate(item.id)
+                  onClose()
+                }}
+                className={`w-full flex items-center space-x-3 p-3 text-left rounded-lg transition-colors ${
+                  isActive
+                    ? 'bg-amber-100 text-amber-900 font-medium'
+                    : isParentActive
+                    ? 'text-amber-800 hover:bg-amber-50'
+                    : 'text-amber-700 hover:bg-amber-50'
+                } ${isSubItem ? 'ml-6 text-sm' : ''}`}
+              >
+                <span className="text-lg">{item.icon}</span>
+                <span className="font-medium">{item.label}</span>
+              </button>
+            )
+          })}
         </nav>
 
         {/* Logout Button */}
@@ -98,7 +101,7 @@ const Sidebar = ({ currentPage, onNavigate, isOpen, onClose, onLogout }: Sidebar
             <span className="font-medium">Logout</span>
           </button>
           <div className="text-xs text-amber-600 text-center mt-2">
-            © 2024 Fundador Brewing Co.
+            © 2024 Emperador Distillers, Inc.
           </div>
         </div>
       </div>

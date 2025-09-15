@@ -32,37 +32,37 @@ const LoginPage = ({ onLogin }: LoginPageProps) => {
       <div className="relative z-10 w-full max-w-md">
         {/* Logo and Branding */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-24 h-24 mb-4 shadow-lg rounded-full overflow-hidden">
+          <div className="inline-flex items-center justify-center w-32 h-32 mb-6 shadow-lg rounded-full overflow-hidden bg-white border-4 border-amber-200">
             <img 
-              src="/fundador.jpg" 
-              alt="Fundador Logo" 
-              className="w-full h-full object-cover"
+              src="/emperador.jpg" 
+              alt="Emperador Logo" 
+              className="w-full h-full object-contain p-2"
             />
           </div>
-          <h1 className="text-4xl font-bold text-amber-900 mb-2">Fundador</h1>
-          <p className="text-amber-700 text-lg font-medium">Craft Beer Excellence</p>
-          <div className="w-24 h-1 bg-gradient-to-r from-amber-600 to-amber-800 mx-auto mt-4 rounded-full"></div>
+          <h1 className="text-4xl font-bold text-amber-900 mb-2">EMPERADOR DISTILLERS, INC.</h1>
+          <p className="text-amber-700 text-xl font-bold uppercase">EMPLOYEES PORTAL</p>
+          <div className="w-32 h-1 bg-gradient-to-r from-amber-600 to-amber-800 mx-auto mt-4 rounded-full"></div>
         </div>
 
         {/* Login Form */}
-        <div className="bg-white/90 backdrop-blur-lg rounded-2xl shadow-2xl border border-amber-200 p-8">
+        <div className="bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl border border-amber-200 p-8 max-w-md mx-auto">
           <div className="mb-6">
-            <h2 className="text-2xl font-semibold text-amber-900 text-center mb-2">Welcome Back</h2>
-            <p className="text-amber-700 text-center">Sign in to access your dashboard</p>
+            <h2 className="text-2xl font-semibold text-amber-900 text-center mb-2">Good Day!</h2>
+            <p className="text-amber-700 text-center">Sign in to access your portal</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-6">
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-amber-800 mb-2">
-                Email Address
+                Username
               </label>
               <input
-                type="email"
+                type="text"
                 id="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-4 py-3 bg-amber-50 border border-amber-300 rounded-lg text-amber-900 placeholder-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all duration-200"
-                placeholder="Enter your email"
+                placeholder="Enter your username"
                 required
               />
             </div>
@@ -122,7 +122,7 @@ const LoginPage = ({ onLogin }: LoginPageProps) => {
         {/* Footer */}
         <div className="text-center mt-8">
           <p className="text-amber-600 text-sm">
-            © 2024 Fundador Brewing Company. All rights reserved.
+            © 2024 Emperador Distillers, Inc. All rights reserved.
           </p>
         </div>
       </div>

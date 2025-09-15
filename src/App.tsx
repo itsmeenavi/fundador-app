@@ -2,10 +2,13 @@ import { useState } from 'react'
 import LoginPage from './pages/LoginPage'
 import Sidebar from './components/Sidebar'
 import OverviewPage from './pages/OverviewPage'
-import BrewingPage from './pages/BrewingPage'
-import InventoryPage from './pages/InventoryPage'
-import OrdersPage from './pages/OrdersPage'
-import QualityPage from './pages/QualityPage'
+import HRPage from './pages/HRPage'
+import FleetServicesPage from './pages/FleetServicesPage'
+import FleetFormsPage from './pages/FleetFormsPage'
+import UpdatedRegistrationPage from './pages/UpdatedRegistrationPage'
+import VehicleRepairsPage from './pages/VehicleRepairsPage'
+import VehicleAccidentPage from './pages/VehicleAccidentPage'
+import SalesPage from './pages/SalesPage'
 import './App.css'
 
 function App() {
@@ -33,22 +36,20 @@ function App() {
     switch (currentPage) {
       case 'overview':
         return <OverviewPage />
-      case 'brewing':
-      case 'batches':
-      case 'equipment':
-        return <BrewingPage />
-      case 'stock':
-      case 'suppliers':
-      case 'materials':
-        return <InventoryPage />
-      case 'orders':
-      case 'customers':
-      case 'wholesale':
-        return <OrdersPage />
-      case 'testing':
-      case 'standards':
-      case 'compliance':
-        return <QualityPage />
+      case 'hr':
+        return <HRPage />
+      case 'fleet':
+        return <FleetServicesPage onNavigate={handleNavigate} />
+      case 'fleet-forms':
+        return <FleetFormsPage />
+      case 'updated-registration':
+        return <UpdatedRegistrationPage />
+      case 'vehicle-repairs':
+        return <VehicleRepairsPage />
+      case 'vehicle-accident':
+        return <VehicleAccidentPage />
+      case 'sales':
+        return <SalesPage />
       default:
         return <OverviewPage />
     }
@@ -77,12 +78,12 @@ function App() {
               <div className="flex items-center space-x-2">
                 <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center">
                   <img 
-                    src="/fundador.jpg" 
-                    alt="Fundador Logo" 
+                    src="/emperador.jpg" 
+                    alt="Emperador Logo" 
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="font-semibold text-amber-900">Fundador</span>
+                <span className="font-semibold text-amber-900">Emperador</span>
               </div>
               <div className="w-8"></div> {/* Spacer for centering */}
             </div>
